@@ -1,0 +1,5 @@
+features,method,k,actual_clusters,silhouette,inertia,player_seasons
+baseline,sklearn_kmeans,3,3,0.2852614002590521,27914.882222444947,8109
+improved,hierarchical_ward,2,2,0.28832875552907306,62698.91630625492,8109
+improved,manual_kmeans,2,2,0.309186527602685,61274.59201913627,8109
+improved,sklearn_kmeans,2,2,0.309186527602685,61274.59201913626,8109
