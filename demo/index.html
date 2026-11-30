@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Win Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOP QUARTER: IMAGE CAROUSEL -->
+    <section class="carousel-section">
+        <div class="carousel" id="carousel">
+            <!-- Images are inserted through JavaScript -->
+        </div>
+    </section>
+
+
+    <!-- SECOND QUARTER: TITLE -->
+    <section class="title-section">
+        <h1>NBA WIN PREDICTOR</h1>
+    </section>
+
+
+    <!-- THIRD QUARTER: INPUTS -->
+    <section class="input-section">
+
+        <div class="input-container">
+
+            <div class="input-group">
+                <label for="pts">PTS</label>
+                <input type="number" id="pts" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="ast">AST</label>
+                <input type="number" id="ast" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="reb">REB</label>
+                <input type="number" id="reb" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="stl">STL</label>
+                <input type="number" id="stl" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="fg">FG%</label>
+                <input type="number" id="fg" step="any" required>
+            </div>
+
+            <button id="enter-button" onclick="predictGame()">
+                ENTER
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM QUARTER: VERDICT -->
+    <section class="verdict-section">
+
+        <div class="verdict-container">
+            <h2>Verdict:</h2>
+            <h2 id="verdict"></h2>
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
