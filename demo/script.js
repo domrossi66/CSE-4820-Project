@@ -1,100 +1,69 @@
 
+
+
 /* =========================================
    CAROUSEL SETTINGS
 ========================================= */
 
-// Change this value to adjust carousel rotation (milliseconds)
+// Time between rotations (milliseconds)
 const CAROUSEL_INTERVAL = 5000;
 
-// Animation duration in CSS is currently 700ms
-const CAROUSEL_ANIMATION = 700;
+// Speed of sliding animation (milliseconds)
+const ANIMATION_SPEED = 800;
 
-// Images used in the carousel
-const carouselImages = [
-    "images/nba1.png",
-    "images/nba2.png",
-    "images/nba3.png",
-    "images/nba4.png",
-    "images/nba5.png",
-    "images/nba6.png"
-];
+// Number of original images
+const TOTAL_IMAGES = 6;
 
-const carousel = document.getElementById("carousel");
+// Get carousel track
+const track = document.getElementById("carousel-track");
 
+// Current position
 let currentIndex = 0;
+
+// Prevent overlapping animations
 let isAnimating = false;
 
 
-// Initialize the three visible images
-function initializeCarousel() {
-
-    for (let i = 0; i < 3; i++) {
-
-        const img = document.createElement("img");
-
-        img.src = carouselImages[i];
-        img.alt = "NBA basketball image";
-
-        img.style.left = `${i * 33.3333}%`;
-
-        carousel.appendChild(img);
-    }
-
-    currentIndex = 3;
-}
-
-
-// Rotate images:
-// - Rightmost image exits to the right.
-// - Existing images shift one position right.
-// - New image enters from the left.
-
+// Rotate carousel
 function rotateCarousel() {
 
     if (isAnimating) return;
 
     isAnimating = true;
 
-    const images = Array.from(carousel.children);
+    currentIndex++;
 
-    const newImage = document.createElement("img");
+    // Slide entire track left by one image width
+    track.style.transition =
+        `transform ${ANIMATION_SPEED}ms ease-in-out`;
 
-    newImage.src = carouselImages[currentIndex];
-    newImage.alt = "NBA basketball image";
+    track.style.transform =
+        `translateX(-${currentIndex * (100 / 3)}%)`;
 
-    // Position new image just outside the left side
-    newImage.style.left = "-33.3333%";
-
-    carousel.appendChild(newImage);
-
-    // Allow browser to register initial position
-    newImage.offsetWidth;
-
-    // Move existing images one position right
-    images.forEach((img, index) => {
-        img.style.left = `${(index + 1) * 33.3333}%`;
-    });
-
-    // Move new image into the first position
-    newImage.style.left = "0%";
-
-    // Remove old rightmost image after animation
+    // After animation finishes
     setTimeout(() => {
 
-        images[2].remove();
+        // If we reached the cloned image
+        if (currentIndex === TOTAL_IMAGES) {
+
+            // Disable transition
+            track.style.transition = "none";
+
+            // Instantly reset to the first image
+            currentIndex = 0;
+
+            track.style.transform = "translateX(0)";
+
+        }
 
         isAnimating = false;
 
-    }, CAROUSEL_ANIMATION);
+    }, ANIMATION_SPEED);
 
-    // Advance to the next image
-    currentIndex = (currentIndex + 1) % carouselImages.length;
 }
 
 
 // Start carousel
-initializeCarousel();
-
 setInterval(rotateCarousel, CAROUSEL_INTERVAL);
 
 
