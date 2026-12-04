@@ -1,0 +1,259 @@
+
+/* =========================================
+   CUSTOMIZABLE SETTINGS
+========================================= */
+
+:root {
+    /* Change carousel rotation speed here (milliseconds) */
+    --carousel-speed: 10000ms;
+
+    /* Change background image opacity here */
+    --background-opacity: 0.10;
+}
+
+
+/* =========================================
+   GENERAL PAGE SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+
+/* Background image with adjustable opacity */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url("images/background.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    opacity: var(--background-opacity);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   SECTION 1: CAROUSEL
+========================================= */
+
+.carousel-section {
+    height: 25vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-window {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    width: 100%;
+
+    transition: transform 0.8s ease-in-out;
+}
+
+.carousel-track img {
+    width: 33.3333%;
+    height: 100%;
+
+    flex: 0 0 33.3333%;
+
+    object-fit: cover;
+}
+
+
+/* =========================================
+   SECTION 2: TITLE
+========================================= */
+
+.title-section {
+    height: 25vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.title-section h1 {
+    color: white;
+    font-size: clamp(28px, 4vw, 55px);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   SECTION 3: INPUT BOXES
+========================================= */
+
+.input-section {
+    height: 25vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.input-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-group label {
+    color: white;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.input-group input {
+    width: 100px;
+    height: 40px;
+
+    background-color: rgb(255, 255, 255);
+
+    border: 1px solid white;
+    border-radius: 5px;
+
+    color: rgb(0, 0, 0);
+    font-size: 18px;
+    text-align: center;
+
+    outline: none;
+}
+
+.input-group input:focus {
+    border: 2px solid #00aaff;
+}
+
+
+/* ENTER BUTTON */
+
+#enter-button {
+    height: 40px;
+    padding: 0 25px;
+
+    background-color: #ffffff;
+    color: black;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#enter-button:hover {
+    background-color: #cccccc;
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   SECTION 4: VERDICT
+========================================= */
+
+.verdict-section {
+    height: 25vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.verdict-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.verdict-container h2 {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#verdict {
+    font-size: 34px;
+}
+
+
+/* WIN / LOSS COLORS */
+
+.win {
+    color: #00e676 !important;
+}
+
+.loss {
+    color: #ff3333 !important;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .input-container {
+        gap: 12px;
+    }
+
+    .input-group input {
+        width: 65px;
+    }
+
+    .input-group label {
+        font-size: 14px;
+    }
+
+    #enter-button {
+        padding: 0 15px;
+    }
+
+    .title-section h1 {
+        letter-spacing: 1px;
+    }
+}
