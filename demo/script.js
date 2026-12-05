@@ -66,101 +66,53 @@ function rotateCarousel() {
 // Start carousel
 setInterval(rotateCarousel, CAROUSEL_INTERVAL);
 
+async function predictGame() {
 
-/* =========================================
-   PREDICTION FUNCTION
-========================================= */
+    const features = [
+        "FG_PCT_home",
+        "FT_PCT_home",
+        "FG3_PCT_home",
+        "AST_home",
+        "REB_home"
+    ];
 
-// This function will eventually connect to your trained model.
+    const stats = {};
 
-function predictWithModel(stats) {
+    for (const feature of features) {
+        const value = document.getElementById(feature).value;
 
-    /*
-        FUTURE MODEL INTEGRATION:
-
-        Input:
-        {
-            pts: number,
-            ast: number,
-            reb: number,
-            stl: number,
-            fg: number
-        }
-
-        Send these statistics to your trained model.
-
-        The model should return either:
-        "WIN" or "LOSS"
-
-        Example:
-        return trainedModel.predict(stats);
-    */
-
-
-    // TEMPORARY PLACEHOLDER:
-    // Randomly returns WIN or LOSS with equal probability.
-
-    return Math.random() < 0.5 ? "WIN" : "LOSS";
-}
-
-
-/* =========================================
-   HANDLE ENTER BUTTON
-========================================= */
-
-function predictGame() {
-
-    // Collect input values
-    const stats = {
-
-        pts: Number(document.getElementById("pts").value),
-
-        ast: Number(document.getElementById("ast").value),
-
-        reb: Number(document.getElementById("reb").value),
-
-        stl: Number(document.getElementById("stl").value),
-
-        fg: Number(document.getElementById("fg").value)
-
-    };
-
-
-    // Make sure every input has been filled out
-    const inputs = ["pts", "ast", "reb", "stl", "fg"];
-
-    for (const id of inputs) {
-
-        if (document.getElementById(id).value === "") {
-
+        if (value === "") {
             alert("Please enter all five statistics.");
-
             return;
         }
+
+        stats[feature] = value;
     }
 
+    try {
+        console.log("Sending statistics to Python:", stats);
 
-    // Get prediction
-    const result = predictWithModel(stats);
+        const prediction = await window.pywebview.api.predict(stats);
 
+        console.log("Model prediction:", prediction);
 
-    // Display verdict
-    const verdict = document.getElementById("verdict");
+        const verdictElement = document.getElementById("verdict");
 
-    verdict.textContent = result;
+        if (prediction === 1 || prediction === "1") {
+            verdictElement.textContent = "WIN";
+            verdictElement.style.color = "green";
+        }
+        else if (prediction === 0 || prediction === "0") {
+            verdictElement.textContent = "LOSS";
+            verdictElement.style.color = "red";
+        }
+        else {
+            console.error("Unexpected prediction:", prediction);
+            alert("The model returned an unexpected result.");
+        }
 
-    // Reset previous colors
-    verdict.classList.remove("win", "loss");
-
-    // Apply appropriate color
-    if (result === "WIN") {
-
-        verdict.classList.add("win");
-
-    } else {
-
-        verdict.classList.add("loss");
-
+    } catch (error) {
+        console.error("Prediction error:", error);
+        alert("There was an error communicating with the Python model.");
     }
-
 }

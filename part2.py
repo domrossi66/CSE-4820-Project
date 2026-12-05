@@ -21,8 +21,8 @@ from sklearn.metrics import (
     classification_report
 )
 
-players = pd.read_csv("games_details_cleaned.csv")
-games = pd.read_csv("games_train_cleaned.csv")
+players = pd.read_csv("data/games_details_cleaned.csv")
+games = pd.read_csv("data/games_train_cleaned.csv")
 
 # Standardize GAME_ID
 players["GAME_ID"] = players["GAME_ID"].astype(str)
