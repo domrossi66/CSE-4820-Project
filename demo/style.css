@@ -107,40 +107,43 @@ body::before {
 }
 
 
+
 /* =========================================
    SECTION 3: INPUT BOXES
 ========================================= */
 
-.input-section {
-    height: 25vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-}
-
 .input-container {
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: flex-end;
 
     gap: 20px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+
+    width: 95%;
+    margin: 20px auto;
+}
+
+/* Allow all five input groups to participate
+   in the main horizontal flex layout */
+.stats-inputs {
+    display: contents;
 }
 
 .input-group {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+
+    flex: 0 0 auto;
 }
 
 .input-group label {
     color: white;
     font-size: 18px;
     font-weight: normal;
+    margin-bottom: 5px;
 }
 
 .input-group input {
@@ -180,6 +183,8 @@ body::before {
     font-weight: bold;
 
     cursor: pointer;
+    flex: 0 0 auto;
+
     transition: 0.2s;
 }
 
@@ -238,7 +243,8 @@ body::before {
 @media (max-width: 700px) {
 
     .input-container {
-        gap: 12px;
+        gap: 10px;
+        width: 100%;
     }
 
     .input-group input {
@@ -250,7 +256,8 @@ body::before {
     }
 
     #enter-button {
-        padding: 0 15px;
+        padding: 0 12px;
+        font-size: 13px;
     }
 
     .title-section h1 {

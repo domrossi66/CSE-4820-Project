@@ -37,42 +37,48 @@
 
 
     <!-- THIRD QUARTER: INPUTS -->
-    <section class="input-section">
 
-        <div class="input-container">
+<section class="input-section">
 
-            <div class="input-group">
-                <label for="pts">PTS</label>
-                <input type="number" id="pts" step="any" required>
-            </div>
+    <div class="input-container">
 
-            <div class="input-group">
-                <label for="ast">AST</label>
-                <input type="number" id="ast" step="any" required>
-            </div>
+        <div class="stats-inputs">
 
-            <div class="input-group">
-                <label for="reb">REB</label>
-                <input type="number" id="reb" step="any" required>
-            </div>
+        <div class="input-group">
+            <label for="FG_PCT_home">FG%</label>
+            <input type="number" id="FG_PCT_home" step="any">
+        </div>
 
-            <div class="input-group">
-                <label for="stl">STL</label>
-                <input type="number" id="stl" step="any" required>
-            </div>
+        <div class="input-group">
+            <label for="FT_PCT_home">FT%</label>
+            <input type="number" id="FT_PCT_home" step="any">
+        </div>
 
-            <div class="input-group">
-                <label for="fg">FG%</label>
-                <input type="number" id="fg" step="any" required>
-            </div>
+        <div class="input-group">
+            <label for="FG3_PCT_home">3P%</label>
+            <input type="number" id="FG3_PCT_home" step="any">
+        </div>
 
-            <button id="enter-button" onclick="predictGame()">
-                ENTER
-            </button>
+        <div class="input-group">
+            <label for="AST_home">AST</label>
+            <input type="number" id="AST_home" step="any">
+        </div>
+
+        <div class="input-group">
+            <label for="REB_home">REB</label>
+            <input type="number" id="REB_home" step="any">
+        </div>
 
         </div>
 
-    </section>
+        <button id="enter-button" onclick="predictGame()">
+            Enter
+        </button>
+
+    </div>
+
+</section>
+
 
 
     <!-- BOTTOM QUARTER: VERDICT -->
