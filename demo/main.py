@@ -1,4 +1,4 @@
-
+# Run the GUI with the win predictor
 
 import webview
 import joblib
@@ -18,7 +18,6 @@ features = model_data["features"]
 class Api:
 
     def predict(self, stats):
-        print("Received statistics:", stats)
 
         # Arrange inputs in the correct feature order
         input_data = pd.DataFrame(
@@ -27,7 +26,6 @@ class Api:
         )
 
         prediction = model.predict(input_data)[0]
-        print("Prediction from model:", prediction)
         return int(prediction)
 
 

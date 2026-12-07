@@ -1,3 +1,4 @@
+# Selected the best model from part2.py to use in our GUI
 
 import pandas as pd
 import joblib
